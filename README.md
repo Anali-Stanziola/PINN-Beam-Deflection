@@ -4,8 +4,8 @@ Final project for **MAE 551/451 – Machine Learning** at Arizona State Universi
 
 ## Authors
 
-- Anali Stanziola Tejeira
 - Gabriela Gonzalez Ayala
+- Anali Stanziola Tejeira
 
 ## Overview
 
