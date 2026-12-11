@@ -2,62 +2,65 @@
 
 Final project for **MAE 551/451 – Machine Learning** at Arizona State University.
 
-**Authors**
-- Anali Stanziola Tejeira
+## Authors
+
 - Gabriela Gonzalez Ayala
+- Anali Stanziola Tejeira 
 
-## Project Overview
+## Overview
 
-This project develops a Physics-Informed Neural Network (PINN) to predict the transverse deflection of Euler-Bernoulli beams.
+This project uses Physics-Informed Neural Networks (PINNs) to predict the transverse deflection of Euler–Bernoulli beams. The beam governing equation and boundary conditions are included directly in the training loss, with the required derivatives computed using PyTorch automatic differentiation.
 
-The PINN incorporates the fourth-order Euler-Bernoulli governing equation and the corresponding boundary conditions directly into the training loss using automatic differentiation.
+Analytical solutions are generated independently with SymPy and used to evaluate the PINN predictions.
 
-Independent analytical solutions are generated using SymPy and used as reference solutions to evaluate the PINN predictions.
+The project includes two studies:
 
-Two numerical studies are performed:
-
-1. **Generalization across distributed loads**
-2. **Generalization across boundary conditions**
+1. Beam response under different distributed loads.
+2. Beam response under different boundary conditions.
 
 ## Governing Equation
 
-The Euler-Bernoulli beam equation is
+The Euler–Bernoulli beam equation is
 
-EI d⁴w/dx⁴ = q(x),
+\[
+EI\frac{d^4w}{dx^4} = q(x)
+\]
 
 where:
 
-- `w(x)` is the transverse beam deflection,
-- `q(x)` is the distributed load,
-- `E` is Young's modulus,
-- `I` is the second moment of area.
+- `w(x)` is the transverse beam deflection
+- `q(x)` is the distributed load
+- `E` is Young's modulus
+- `I` is the second moment of area
 
-The computational model uses a nondimensional formulation for improved numerical conditioning.
+A nondimensional form of the equation is used during PINN training to improve numerical conditioning.
 
-## Experiment 1: Distributed Loading
+## Experiments
 
-A simply supported beam is evaluated under four distributed loading cases:
+### 1. Distributed Loads
 
-1. Uniform load
-2. Linear load
-3. Quadratic load
-4. Fourth-order polynomial load
+A simply supported beam is analyzed under four distributed loading cases:
 
-The same PINN architecture and training procedure are maintained across all four cases.
+- Uniform
+- Linear
+- Quadratic
+- Fourth-order polynomial
 
-## Experiment 2: Boundary Conditions
+The same PINN architecture and training procedure are used across all four cases.
 
-Under uniform distributed loading, the PINN is evaluated for three classical Euler-Bernoulli boundary-condition regimes:
+### 2. Boundary Conditions
 
-1. Pinned-Pinned
-2. Fixed-Free (Cantilever)
-3. Fixed-Fixed
+A beam under uniform distributed loading is analyzed using three boundary-condition configurations:
 
-The neural-network architecture remains unchanged while the physics-informed boundary-condition loss is modified for each case.
+- Pinned–Pinned
+- Fixed–Free (Cantilever)
+- Fixed–Fixed
 
-## PINN Architecture
+The network architecture remains unchanged, while the boundary-condition terms in the physics-informed loss are adjusted for each configuration.
 
-The implemented neural network uses:
+## PINN Setup
+
+The model uses:
 
 - 4 hidden layers
 - 40 neurons per hidden layer
@@ -65,15 +68,9 @@ The implemented neural network uses:
 - 150 collocation points
 - 64-bit floating-point precision
 - PyTorch automatic differentiation through the fourth spatial derivative
+- Adam optimization followed by L-BFGS refinement
 
-Training is performed in two stages:
-
-1. Adam optimizer
-2. L-BFGS refinement
-
-## Physical Parameters
-
-The beam parameters used in the study are:
+## Beam Parameters
 
 - Beam length: `L = 2.0 m`
 - Young's modulus: `E = 200 GPa`
@@ -82,7 +79,7 @@ The beam parameters used in the study are:
 
 ## Evaluation
 
-PINN predictions are compared against independently generated analytical solutions using:
+PINN predictions are compared with the corresponding analytical solutions using:
 
 - Relative L2 error
 - Maximum absolute error
@@ -92,8 +89,6 @@ PINN predictions are compared against independently generated analytical solutio
 
 ## Requirements
 
-The project uses:
-
 - Python 3
 - NumPy
 - Pandas
@@ -101,14 +96,10 @@ The project uses:
 - PyTorch
 - Matplotlib
 
-The notebook can be executed directly in **Google Colab**, where the required Python environment can be installed or accessed.
+## Running the Project
 
-## How to Run
+The complete project is contained in `MAE551Final.ipynb` and can be run directly in Google Colab.
 
-### Google Colab
-
-1. Open `MAE551Final.ipynb`.
-2. Select **Open in Colab** or upload the notebook to Google Colab.
-3. Run all cells sequentially.
-4. The script trains the PINN models, evaluates them against the analytical solutions, and generates the output files.
-
+1. Open or upload `MAE551Final.ipynb` in Google Colab.
+2. Run the notebook cells in order.
+3. The notebook trains the PINN models, generates the analytical reference solutions, evaluates the predictions, and produces the corresponding plots and output files.
